@@ -1,139 +1,102 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaFileDownload, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import { FiArrowUpRight, FiCheck, FiCopy, FiDownload, FiMail, FiPhone } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
+import Reveal from './ui/Reveal';
+import { Accent, SectionLabel } from './ui/SectionHeading';
+import { socials } from './ui/socials';
 
 const Contact = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
+  const { email, phone, resumeUrl, resumeFileName } = portfolioData;
+  const [copied, setCopied] = useState(false);
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.5 },
-    },
-  };
+  useEffect(() => {
+    if (!copied) return undefined;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
 
-  const socialLinks = [
-    { icon: FaGithub, url: portfolioData.socialLinks.github, label: 'GitHub', color: 'hover:text-gray-900' },
-    { icon: FaLinkedin, url: portfolioData.socialLinks.linkedin, label: 'LinkedIn', color: 'hover:text-blue-600' },
-    { icon: FaFileDownload, url: '/Keerthika_resume.pdf', label: 'Download Resume', color: 'hover:text-green-600', download: true },
-  ];
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch (e) {
+      window.location.href = `mailto:${email}`;
+    }
+  };
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-orange-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Get In <span className="gradient-text">Touch</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4"></div>
-          <p className="text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto"
-        >
-          {/* Contact Cards */}
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            <motion.a
-              href={`mailto:${portfolioData.email}`}
-              variants={itemVariants}
-              whileHover={{ y: -10, scale: 1.05 }}
-              className="glass dark:bg-gray-800/50 rounded-xl p-6 text-center shadow-lg hover:shadow-2xl transition-all group"
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white mx-auto mb-4 group-hover:scale-110 transition-transform">
-                <FaEnvelope size={28} />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Email</h3>
-              <p className="text-gray-700 dark:text-gray-300 text-sm break-all">{portfolioData.email}</p>
-            </motion.a>
-
-            <motion.a
-              href={`tel:${portfolioData.phone}`}
-              variants={itemVariants}
-              whileHover={{ y: -10, scale: 1.05 }}
-              className="glass dark:bg-gray-800/50 rounded-xl p-6 text-center shadow-lg hover:shadow-2xl transition-all group"
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center text-white mx-auto mb-4 group-hover:scale-110 transition-transform">
-                <FaPhone size={28} />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Phone</h3>
-              <p className="text-gray-700 dark:text-gray-300 text-sm">{portfolioData.phone}</p>
-            </motion.a>
-
-            <motion.div
-              variants={itemVariants}
-              whileHover={{ y: -10, scale: 1.05 }}
-              className="glass dark:bg-gray-800/50 rounded-xl p-6 text-center shadow-lg hover:shadow-2xl transition-all group"
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center text-white mx-auto mb-4 group-hover:scale-110 transition-transform">
-                <FaMapMarkerAlt size={28} />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Location</h3>
-              <p className="text-gray-700 dark:text-gray-300 text-sm">{portfolioData.location}</p>
-            </motion.div>
+    <section id="contact" className="section">
+      <div className="container-x">
+        <Reveal className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_100%,#000_20%,transparent_100%)]" />
+            <div className="absolute -bottom-40 left-1/2 h-80 w-[44rem] max-w-[140%] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl" />
           </div>
 
-          {/* Social Links */}
-          <motion.div
-            variants={itemVariants}
-            className="glass dark:bg-gray-800/50 rounded-xl p-8 shadow-lg text-center"
-          >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Connect With Me</h3>
-            <div className="flex justify-center gap-6">
-              {socialLinks.map((social, idx) => (
-                <motion.a
-                  key={idx}
-                  href={social.url}
+          <SectionLabel index="06" eyebrow="contact" className="justify-center" />
+          <h2 className="mx-auto mt-5 max-w-3xl text-balance font-display text-4xl font-bold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+            Let&apos;s work <Accent>together</Accent>
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
+            I'm looking for a Java Developer role and can join immediately. Email is the quickest way to reach me.
+          </p>
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="flex w-full max-w-sm items-center rounded-full bg-fg p-1 pl-1 text-bg shadow-lg shadow-fg/10 sm:w-auto sm:max-w-none">
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex min-w-0 flex-1 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition hover:bg-bg/10"
+              >
+                <FiMail className="shrink-0" />
+                <span className="truncate">{email}</span>
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-bg/10 transition hover:bg-bg/20"
+                aria-label={copied ? 'Email address copied' : 'Copy email address'}
+                title={copied ? 'Copied!' : 'Copy email'}
+              >
+                {copied ? <FiCheck size={15} /> : <FiCopy size={15} />}
+              </button>
+            </div>
+            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="btn-secondary h-11">
+              <FiPhone /> {phone}
+            </a>
+          </div>
+          <p aria-live="polite" className="mt-3 h-5 text-xs text-success">
+            {copied ? 'Email copied to clipboard' : ''}
+          </p>
+
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {socials.map(({ key, label, href, icon: Icon }) => (
+              <li key={key}>
+                <a
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download={social.download ? 'Keerthika_Resume.pdf' : undefined}
-                  whileHover={{ scale: 1.2, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                  className={`w-14 h-14 bg-white dark:bg-gray-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 ${social.color} shadow-md hover:shadow-lg transition-all border-2 border-gray-200 dark:border-gray-600`}
-                  aria-label={social.label}
+                  className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/60 px-4 py-2 text-sm font-medium text-muted transition hover:border-fg/20 hover:text-fg"
                 >
-                  <social.icon size={28} />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* CTA */}
-          <motion.div
-            variants={itemVariants}
-            className="text-center mt-12"
-          >
-            <motion.a
-              href={`mailto:${portfolioData.email}`}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block px-10 py-4 bg-gradient-to-r from-primary via-secondary to-accent text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-xl transition-all"
-            >
-              Send Me an Email
-            </motion.a>
-          </motion.div>
-        </motion.div>
+                  <Icon size={14} />
+                  {label}
+                  <FiArrowUpRight
+                    size={13}
+                    className="opacity-50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                  />
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={resumeUrl}
+                download={resumeFileName}
+                className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/15"
+              >
+                <FiDownload size={14} /> Resume
+              </a>
+            </li>
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

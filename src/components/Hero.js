@@ -1,153 +1,112 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaFileDownload, FaMapMarkerAlt } from 'react-icons/fa';
+import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
+import HeroIllustration from './HeroIllustration';
+import { socials } from './ui/socials';
+import { EASE } from './ui/Reveal';
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+};
 
 const Hero = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
+  const { name, role, intro, availability, location, resumeUrl, resumeFileName, experience } = portfolioData;
+  const latest = experience[0];
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.5 },
-    },
-  };
+  const facts = [
+    { label: 'Based in', value: location },
+    { label: 'Latest role', value: `@ ${latest.company}` },
+    { label: 'Stack', value: 'Java · Spring Boot · SQL' },
+  ];
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center pt-16 bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid md:grid-cols-2 gap-12 items-center"
-        >
-          {/* Left Side - Text Content */}
-          <div className="space-y-6">
-            <motion.div variants={itemVariants}>
-              <h2 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">Hello, I'm</h2>
-              <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-2">
-                {portfolioData.name}
-              </h1>
-              <h3 className="text-3xl md:text-4xl font-semibold text-blue-600 dark:text-blue-400">
-                {portfolioData.role}
-              </h3>
-            </motion.div>
+    <section id="home" className="relative isolate overflow-hidden pb-20 pt-28 sm:pb-28 sm:pt-36">
+      {/* Backdrop: faded grid + soft accent glows */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_0%,#000_35%,transparent_100%)]" />
+        <div className="absolute -top-64 left-1/4 h-[36rem] w-[48rem] -translate-x-1/2 rounded-full bg-accent/[0.12] blur-3xl" />
+        <div className="absolute -right-40 top-40 h-[30rem] w-[30rem] rounded-full bg-accent-2/[0.1] blur-3xl" />
+      </div>
 
-            <motion.div variants={itemVariants} className="flex items-center space-x-2 text-gray-600 dark:text-gray-400">
-              <FaMapMarkerAlt className="text-blue-600" />
-              <span>{portfolioData.location}</span>
-            </motion.div>
-
-            <motion.p variants={itemVariants} className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-              {portfolioData.summary}
-            </motion.p>
-
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
-              <motion.a
-                href="#contact"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all hover:bg-blue-700"
-              >
-                Get In Touch
-              </motion.a>
-              <motion.a
-                href="#projects"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-3 border-2 border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 font-semibold rounded-lg hover:bg-blue-600 hover:text-white dark:hover:bg-blue-400 dark:hover:text-gray-900 transition-all"
-              >
-                View Projects
-              </motion.a>
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="flex space-x-4">
-              <motion.a
-                href={portfolioData.socialLinks.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-                className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 transition-colors"
-              >
-                <FaGithub size={28} />
-              </motion.a>
-              <motion.a
-                href={portfolioData.socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-                className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 transition-colors"
-              >
-                <FaLinkedin size={28} />
-              </motion.a>
-              <motion.a
-                href="/Keerthika_resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-                className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                title="View Resume"
-              >
-                <FaFileDownload size={28} />
-              </motion.a>
-            </motion.div>
-          </div>
-
-          {/* Right Side - Profile Image with Glassmorphism */}
-          <motion.div
-            variants={itemVariants}
-            className="relative flex justify-center"
-          >
-            <motion.div
-              animate={{
-                y: [0, -20, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="relative"
-            >
-              <div className="glass rounded-3xl p-8 shadow-2xl dark:bg-gray-800/50">
-                <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border-4 border-white dark:border-gray-700 shadow-xl">
-                  <img 
-                    src={portfolioData.profileImage} 
-                    alt={portfolioData.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-              
-              {/* Floating elements */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute -top-4 -right-4 w-20 h-20 bg-secondary/20 rounded-full blur-xl"
-              />
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                className="absolute -bottom-4 -left-4 w-24 h-24 bg-primary/20 rounded-full blur-xl"
-              />
-            </motion.div>
+      <div className="container-x grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-10">
+        <motion.div variants={container} initial="hidden" animate="show" className="lg:col-span-6">
+          <motion.div variants={item}>
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pl-3 pr-4 font-mono text-xs text-muted shadow-sm backdrop-blur">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+              </span>
+              {availability.toLowerCase()}
+            </span>
           </motion.div>
+
+          <motion.h1
+            variants={item}
+            className="mt-7 bg-gradient-to-b from-fg via-fg to-fg/55 bg-clip-text pb-2 font-display text-5xl font-bold leading-[1] tracking-[-0.05em] text-transparent sm:text-7xl lg:text-[4.6rem]"
+          >
+            {name}
+          </motion.h1>
+
+          <motion.p
+            variants={item}
+            className="mt-4 text-balance font-display text-2xl font-semibold leading-snug tracking-tight text-fg/90 sm:text-[1.9rem]"
+          >
+            {role} building reliable, <span className="text-gradient">scalable backend</span> services.
+          </motion.p>
+
+          <motion.p
+            variants={item}
+            className="mt-6 max-w-xl text-pretty border-l-2 border-accent/40 pl-5 text-base leading-relaxed text-muted sm:text-lg"
+          >
+            {intro}
+          </motion.p>
+
+          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#projects" className="btn-accent group">
+              View my work
+              <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a href={resumeUrl} download={resumeFileName} className="btn-secondary">
+              <FiDownload /> Download resume
+            </a>
+            <div className="flex items-center gap-2 sm:ml-2">
+              {socials.map(({ key, label, href, icon: Icon }) => (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="icon-btn"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.dl
+            variants={item}
+            className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-dashed border-line pt-7 sm:flex sm:flex-wrap sm:gap-x-10"
+          >
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{f.label}</dt>
+                <dd className="mt-1.5 text-sm font-semibold sm:text-base">{f.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </motion.div>
+
+        <HeroIllustration />
       </div>
     </section>
   );

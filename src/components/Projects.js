@@ -1,109 +1,85 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FaCode, FaCheckCircle } from 'react-icons/fa';
+import { FiCheck } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
+import { PROJECT_VISUALS } from './ProjectVisuals';
+import Reveal from './ui/Reveal';
+import SectionHeading from './ui/SectionHeading';
 
-const Projects = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 },
-    },
-  };
+const Projects = () => (
+  <section id="projects" className="section">
+    <div className="container-x">
+      <SectionHeading
+        index="03"
+        eyebrow="projects"
+        title="Things I've"
+        accent="built"
+        description="Backend-first applications that automate real business processes, from payroll to client compliance."
+      />
 
-  const itemVariants = {
-    hidden: { y: 40, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.5 },
-    },
-  };
+      <div className="space-y-6">
+        {portfolioData.projects.map((project, idx) => {
+          const Visual = PROJECT_VISUALS[project.id];
+          const flip = idx % 2 === 1;
 
-  return (
-    <section id="projects" className="py-20 bg-white dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Projects
-          </h2>
-          <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-6 lg:gap-8"
-        >
-          {portfolioData.projects.map((project, idx) => (
-            <motion.div
-              key={idx}
-              variants={itemVariants}
-              whileHover={{ y: -8 }}
-              className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-200 dark:border-gray-700"
+          return (
+            <Reveal
+              key={project.id}
+              as="article"
+              className="card group grid grid-cols-1 overflow-hidden shadow-2xl shadow-black/[0.03] transition-colors duration-300 hover:border-accent/30 dark:shadow-black/30 lg:grid-cols-2"
             >
-              {/* Project Header */}
-              <div className="bg-blue-600 dark:bg-blue-700 p-6">
-                <FaCode className="text-white text-3xl mb-3" />
-                <h3 className="text-xl font-bold text-white">{project.title}</h3>
-              </div>
-              
-              {/* Project Content */}
-              <div className="p-6 space-y-4">
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                  {project.description}
-                </p>
-                
-                {/* Features List */}
-                {project.features && (
-                  <div className="space-y-2">
-                    <h4 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-                      <FaCheckCircle className="text-blue-600" />
-                      Key Features:
-                    </h4>
-                    <ul className="space-y-2 ml-6">
-                      {project.features.map((feature, fIdx) => (
-                        <li key={fIdx} className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2">
-                          <span className="text-blue-600 font-bold mt-1">•</span>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                
-                {/* Technologies */}
-                <div className="pt-3">
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                    Technologies Used:
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, techIdx) => (
-                      <span
-                        key={techIdx}
-                        className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium rounded-md border border-blue-200 dark:border-blue-700"
-                      >
-                        {tech}
+              <div className={`flex flex-col p-7 sm:p-10 ${flip ? 'lg:order-2' : ''}`}>
+                <div className="flex items-center gap-3 font-mono text-xs text-muted">
+                  <span className="text-accent">{String(idx + 1).padStart(2, '0')}</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-line" />
+                  <span>{project.category}</span>
+                </div>
+
+                <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h3>
+                <p className="mt-3 text-pretty text-base leading-relaxed text-fg/80">{project.tagline}</p>
+
+                <ul className="mt-6 space-y-3">
+                  {project.points.map((point) => (
+                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted sm:text-[15px]">
+                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
+                        <FiCheck size={12} />
                       </span>
-                    ))}
-                  </div>
+                      <span className="text-pretty">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-auto flex flex-wrap gap-2 pt-8">
+                  {project.stack.map((tech) => (
+                    <li key={tech} className="chip font-mono">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div
+                className={`relative flex items-center border-t border-line bg-surface-2/50 p-5 sm:p-10 lg:border-t-0 ${
+                  flip ? 'lg:order-1 lg:border-r' : 'lg:border-l'
+                }`}
+              >
+                <div
+                  aria-hidden="true"
+                  className="bg-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
+                />
+                <div className="relative w-full transition-transform duration-500 ease-out group-hover:-translate-y-1">
+                  {Visual && <Visual />}
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
+            </Reveal>
+          );
+        })}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Projects;
