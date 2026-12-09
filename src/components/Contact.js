@@ -1,13 +1,39 @@
 import React, { useEffect, useState } from 'react';
-import { FiArrowUpRight, FiCheck, FiCopy, FiDownload, FiMail, FiPhone, FiSend } from 'react-icons/fi';
+import { FiArrowRight, FiCheck, FiCopy, FiDownload, FiMail, FiPhone, FiSend } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
 import Reveal from './ui/Reveal';
-import { Eyebrow, Highlight } from './ui/SectionHeading';
+import SectionHeading from './ui/SectionHeading';
+import Window from './ui/Window';
 import { socials } from './ui/socials';
 
+const FIELD =
+  'w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-fg placeholder:text-muted/60 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25';
+
+const Direct = ({ icon: Icon, label, value, href, external, children }) => (
+  <li className="flex gap-2">
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="group flex min-w-0 flex-1 items-center gap-4 rounded-xl border border-line bg-surface-2/40 p-4 transition hover:border-accent/40"
+    >
+      <span className="icon-box">
+        <Icon size={17} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="mono-label block">{label}</span>
+        <span className="mt-0.5 block break-all text-[15px] font-bold leading-snug">{value}</span>
+      </span>
+      <FiArrowRight className="shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
+    </a>
+    {children}
+  </li>
+);
+
 const Contact = () => {
-  const { email, phone, resumeUrl, resumeFileName } = portfolioData;
+  const d = portfolioData;
+  const [form, setForm] = useState({ name: '', company: '', message: '' });
   const [copied, setCopied] = useState(false);
+  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
   useEffect(() => {
     if (!copied) return undefined;
@@ -17,85 +43,98 @@ const Contact = () => {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(d.email);
       setCopied(true);
     } catch (e) {
-      window.location.href = `mailto:${email}`;
+      window.location.href = `mailto:${d.email}`;
     }
+  };
+
+  // No backend: the form opens the visitor's own email app with the message filled in.
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const from = [form.name.trim(), form.company.trim()].filter(Boolean).join(', ');
+    const subject = `Opportunity for ${d.name}${form.company.trim() ? ` at ${form.company.trim()}` : ''}`;
+    const body = `${form.message.trim()}\n\n— ${from}`;
+    window.location.href = `mailto:${d.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <section id="contact" className="section">
-      <div className="container-x">
-        <Reveal className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_100%,#000_20%,transparent_100%)]" />
-            <div className="absolute -bottom-40 left-1/2 h-80 w-[44rem] max-w-[140%] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl" />
-          </div>
+      <div className="wrap">
+        <SectionHeading
+          index="06"
+          label="contact"
+          title="Let's get in"
+          accent="touch"
+          description="Have a Java Developer role, or just want to talk? I can join immediately."
+        />
 
-          <Eyebrow icon={FiSend}>Contact</Eyebrow>
-          <h2 className="mx-auto mt-5 max-w-3xl text-balance font-display text-4xl font-bold tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-            Let&apos;s work <Highlight>together</Highlight>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-            I'm looking for a Java Developer role and can join immediately. Email is the quickest way to reach me.
-          </p>
+        <Reveal>
+          <Window title="ContactController.java" right="@PostMapping" bodyClassName="p-5 sm:p-9">
+            <p className="flex flex-wrap items-center gap-2 font-mono text-sm">
+              <span className="rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">POST</span>
+              <span className="text-fg/85">/api/contact</span>
+              <span className="text-muted">Content-Type: application/json</span>
+            </p>
+            <p className="mt-2 font-mono text-sm text-success">✓ Endpoint is up. Fill in the request body below.</p>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <div className="flex w-full max-w-sm items-center rounded-full bg-fg p-1 pl-1 text-bg shadow-lg shadow-fg/10 sm:w-auto sm:max-w-none">
-              <a
-                href={`mailto:${email}`}
-                className="inline-flex min-w-0 flex-1 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition hover:bg-bg/10"
-              >
-                <FiMail className="shrink-0" />
-                <span className="truncate">{email}</span>
-              </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-bg/10 transition hover:bg-bg/20"
-                aria-label={copied ? 'Email address copied' : 'Copy email address'}
-                title={copied ? 'Copied!' : 'Copy email'}
-              >
-                {copied ? <FiCheck size={15} /> : <FiCopy size={15} />}
-              </button>
-            </div>
-            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="btn-secondary h-11">
-              <FiPhone /> {phone}
-            </a>
-          </div>
-          <p aria-live="polite" className="mt-3 h-5 text-xs text-success">
-            {copied ? 'Email copied to clipboard' : ''}
-          </p>
-
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            {socials.map(({ key, label, href, icon: Icon }) => (
-              <li key={key}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/60 px-4 py-2 text-sm font-medium text-muted transition hover:border-fg/20 hover:text-fg"
-                >
-                  <Icon size={14} />
-                  {label}
-                  <FiArrowUpRight
-                    size={13}
-                    className="opacity-50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+            <div className="mt-7 grid grid-cols-1 gap-10 border-t border-dashed border-line pt-8 lg:grid-cols-[1fr_24rem]">
+              <form onSubmit={onSubmit}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-2 block font-mono text-xs text-accent">&quot;name&quot;</span>
+                    <input required value={form.name} onChange={set('name')} autoComplete="name" className={FIELD} />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block font-mono text-xs text-accent">&quot;company&quot;</span>
+                    <input value={form.company} onChange={set('company')} autoComplete="organization" className={FIELD} />
+                  </label>
+                </div>
+                <label className="mt-4 block">
+                  <span className="mb-2 block font-mono text-xs text-accent">&quot;message&quot;</span>
+                  <textarea
+                    required
+                    rows={6}
+                    value={form.message}
+                    onChange={set('message')}
+                    placeholder="A role, a project, or just a hello."
+                    className={`${FIELD} resize-y`}
                   />
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href={resumeUrl}
-                download={resumeFileName}
-                className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/15"
-              >
-                <FiDownload size={14} /> Resume
-              </a>
-            </li>
-          </ul>
+                </label>
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <button type="submit" className="btn-accent">
+                    <FiSend /> Send request
+                  </button>
+                  <p className="font-mono text-xs text-muted">Opens your email app, ready to send.</p>
+                </div>
+              </form>
+
+              <div>
+                <p className="mono-label">Or reach me directly</p>
+                <ul className="mt-4 space-y-3">
+                  <Direct icon={FiMail} label="Email" value={d.email} href={`mailto:${d.email}`}>
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      className="grid w-12 shrink-0 place-items-center rounded-xl border border-line bg-surface-2/40 text-muted transition hover:border-accent/40 hover:text-fg"
+                      aria-label={copied ? 'Email address copied' : 'Copy email address'}
+                    >
+                      {copied ? <FiCheck size={16} className="text-success" /> : <FiCopy size={16} />}
+                    </button>
+                  </Direct>
+                  <Direct icon={FiPhone} label="Phone" value={d.phone} href={`tel:${d.phone.replace(/\s+/g, '')}`} />
+                  {socials.slice(0, 2).map(({ key, label, href, icon }) => (
+                    <Direct key={key} icon={icon} label={label} value={href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} href={href} external />
+                  ))}
+                  <Direct icon={FiDownload} label="Resume" value="Download PDF" href={d.resumeUrl} external />
+                </ul>
+                <p aria-live="polite" className="mt-2 h-4 font-mono text-xs text-success">
+                  {copied ? 'Email copied to clipboard' : ''}
+                </p>
+              </div>
+            </div>
+          </Window>
         </Reveal>
       </div>
     </section>

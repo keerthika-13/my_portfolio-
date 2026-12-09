@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#07080a" />
     <meta
       name="description"
       content="Keerthika A — Java Developer skilled in Core Java, Spring Boot, Hibernate (JPA), SQL and REST APIs. Available to join immediately."
@@ -16,31 +16,57 @@
       property="og:description"
       content="Java Developer building reliable, scalable backend services with Spring Boot, Hibernate and PostgreSQL."
     />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content="Keerthika A" />
+    <meta
+      name="keywords"
+      content="Keerthika A, Java Developer, Spring Boot, Hibernate, JPA, SQL, PostgreSQL, REST API, Backend Developer, Tirupur, Tamil Nadu"
+    />
+
+    <!-- Tells search engines who this page is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Keerthika A",
+        "jobTitle": "Java Developer",
+        "email": "mailto:keerthikaananthan1@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Tirupur", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Erode Sengunthar Engineering College" },
+        "knowsAbout": ["Java", "Spring Boot", "Hibernate", "SQL", "PostgreSQL", "MySQL", "REST APIs", "Golang"],
+        "sameAs": [
+          "https://www.linkedin.com/in/a-keerthika/",
+          "https://github.com/keerthika-13",
+          "https://www.hackerrank.com/profile/keerthikaananth1",
+          "https://leetcode.com/u/keerthi__2005/"
+        ]
+      }
+    </script>
+
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Dark by default; apply a saved "light" choice before first paint to avoid a flash -->
+    <!-- Apply a saved light theme before first paint to avoid a flash -->
     <script>
-      (function () {
-        var dark = true;
-        try {
-          dark = localStorage.getItem('theme') !== 'light';
-        } catch (e) {}
-        if (dark) document.documentElement.classList.add('dark');
-      })();
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
     </script>
 
     <title>Keerthika A — Java Developer</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Keerthika A — Java Developer. Email: keerthikaananthan1@gmail.com. Please enable JavaScript to view the full portfolio.</noscript>
     <div id="root"></div>
   </body>
 </html>
