@@ -3,10 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FaJava } from 'react-icons/fa';
 import {
   FiBox,
-  FiChevronDown,
+  FiCpu,
   FiDatabase,
   FiFileText,
-  FiFolder,
   FiGitBranch,
   FiLayers,
   FiLink,
@@ -185,34 +184,19 @@ const Skills = () => {
     <section id="skills" className="section">
       <div className="container-x">
         <SectionHeading
-          index="04"
-          eyebrow="skills"
+          icon={FiCpu}
+          eyebrow="Skills"
           title="Built on a"
           accent="Java-first stack"
           description="Open a file to see what I work with, and where I've actually used it."
         />
 
-        <Reveal className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/[0.04] dark:shadow-black/40">
-          {/* window title bar */}
-          <div className="flex items-center gap-2 border-b border-line bg-surface-2/60 px-4 py-3">
-            <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-            <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-            <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-            <span className="ml-3 truncate font-mono text-xs text-muted">~/keerthika/src/skills</span>
-            <span className="ml-auto hidden items-center gap-2 font-mono text-[11px] text-success sm:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" /> build successful
-            </span>
-          </div>
-
+        <Reveal className="overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl shadow-black/[0.04] dark:shadow-black/40">
           <div className="grid grid-cols-1 lg:grid-cols-[15.5rem_1fr]">
             {/* explorer */}
             <div className="min-w-0 border-b border-line bg-surface-2/30 lg:border-b-0 lg:border-r">
-              <p className="hidden px-5 pb-2 pt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted lg:block">
-                Explorer
-              </p>
-              <p className="hidden items-center gap-1.5 px-4 pb-1.5 font-mono text-[13px] text-fg/80 lg:flex">
-                <FiChevronDown size={14} className="text-muted" />
-                <FiFolder size={14} className="text-accent" /> skills
+              <p className="hidden px-5 pb-3 pt-6 text-xs font-semibold uppercase tracking-[0.16em] text-muted lg:block">
+                Categories
               </p>
               <div
                 role="tablist"
@@ -236,7 +220,7 @@ const Skills = () => {
                       aria-controls="skill-panel"
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setActive(i)}
-                      className={`relative flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left font-mono text-[13px] transition-colors lg:pl-8 ${
+                      className={`relative flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left font-mono text-[13px] transition-colors lg:pl-4 ${
                         selected ? 'text-fg' : 'text-muted hover:text-fg'
                       }`}
                     >

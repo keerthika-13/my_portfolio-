@@ -2,9 +2,18 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
+import { FaJava } from 'react-icons/fa';
+import { SiHibernate, SiPostgresql, SiSpringboot } from 'react-icons/si';
 import HeroIllustration from './HeroIllustration';
 import { socials } from './ui/socials';
 import { EASE } from './ui/Reveal';
+
+const CORE_STACK = [
+  { name: 'Java', icon: FaJava, color: '#E76F00' },
+  { name: 'Spring Boot', icon: SiSpringboot, color: '#6DB33F' },
+  { name: 'Hibernate', icon: SiHibernate, color: 'rgb(var(--muted))' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+];
 
 const container = {
   hidden: {},
@@ -17,14 +26,7 @@ const item = {
 };
 
 const Hero = () => {
-  const { name, role, intro, availability, location, resumeUrl, resumeFileName, experience } = portfolioData;
-  const latest = experience[0];
-
-  const facts = [
-    { label: 'Based in', value: location },
-    { label: 'Latest role', value: `@ ${latest.company}` },
-    { label: 'Stack', value: 'Java · Spring Boot · SQL' },
-  ];
+  const { name, role, intro, availability, resumeUrl, resumeFileName } = portfolioData;
 
   return (
     <section id="home" className="relative isolate overflow-hidden pb-20 pt-28 sm:pb-28 sm:pt-36">
@@ -38,12 +40,12 @@ const Hero = () => {
       <div className="container-x grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-10">
         <motion.div variants={container} initial="hidden" animate="show" className="lg:col-span-6">
           <motion.div variants={item}>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pl-3 pr-4 font-mono text-xs text-muted shadow-sm backdrop-blur">
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-success/25 bg-success/10 py-1.5 pl-3 pr-4 text-xs font-semibold text-success shadow-sm backdrop-blur">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
               </span>
-              {availability.toLowerCase()}
+              {availability}
             </span>
           </motion.div>
 
@@ -93,17 +95,19 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          <motion.dl
-            variants={item}
-            className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-dashed border-line pt-7 sm:flex sm:flex-wrap sm:gap-x-10"
-          >
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{f.label}</dt>
-                <dd className="mt-1.5 text-sm font-semibold sm:text-base">{f.value}</dd>
-              </div>
-            ))}
-          </motion.dl>
+          <motion.div variants={item} className="mt-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Core stack</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {CORE_STACK.map(({ name: tech, icon: Icon, color }) => (
+                <span
+                  key={tech}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 py-1.5 text-xs font-semibold text-fg/85"
+                >
+                  <Icon size={13} style={{ color }} className="dark:brightness-125" /> {tech}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         </motion.div>
 
         <HeroIllustration />

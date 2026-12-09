@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiCheck } from 'react-icons/fi';
+import { FiCheck, FiLayers } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
 import { PROJECT_VISUALS } from './ProjectVisuals';
 import Reveal from './ui/Reveal';
@@ -9,8 +9,8 @@ const Projects = () => (
   <section id="projects" className="section">
     <div className="container-x">
       <SectionHeading
-        index="03"
-        eyebrow="projects"
+        icon={FiLayers}
+        eyebrow="Projects"
         title="Things I've"
         accent="built"
         description="Backend-first applications that automate real business processes, from payroll to client compliance."

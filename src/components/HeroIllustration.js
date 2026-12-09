@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FiCheck, FiCode } from 'react-icons/fi';
+import { portfolioData } from '../data/portfolioData';
 import { EASE } from './ui/Reveal';
 
 // Hand-drawn SVG scene: a developer (seen from behind, navy blazer, long hair)
-// at a desk writing Java. Wall/desk colours use theme tokens so it works in
+// at a desk writing Java, with her framed Java certificate on the wall. Wall/desk colours use theme tokens so it works in
 // light and dark mode; the monitor, laptop and chair stay dark like real hardware.
 
 // Each line: [indent level, [[x offset, width, colour], ...]] — abstract "code" bars.
@@ -21,12 +22,7 @@ const CODE_LINES = [
   [0, [[0, 8, '#a1a1aa']]],
 ];
 
-const BOOKS = [
-  { x: 432, w: 20, h: 64, fill: '#E76F00', label: 'JAVA' },
-  { x: 454, w: 18, h: 56, fill: '#6DB33F', label: 'SPRING' },
-  { x: 474, w: 22, h: 70, fill: '#4169E1', label: 'SQL' },
-  { x: 498, w: 16, h: 50, fill: '#8b5cf6', label: 'GIT' },
-];
+const LAPTOP_BARS = [20, 30, 24, 38, 33, 48];
 
 const Chip = ({ className, delay, children }) => {
   const reduce = useReducedMotion();
@@ -48,8 +44,29 @@ const Chip = ({ className, delay, children }) => {
   );
 };
 
+const SpeechBubble = ({ className, delay, children }) => {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.6 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 18, delay }}
+      className={`absolute origin-bottom-right ${className}`}
+    >
+      <motion.div
+        animate={reduce ? undefined : { y: [0, -5, 0] }}
+        transition={{ duration: 4.5, delay: delay + 0.6, repeat: Infinity, ease: 'easeInOut' }}
+        className="whitespace-nowrap rounded-2xl rounded-br-sm bg-gradient-to-br from-indigo-500 to-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xl shadow-indigo-600/30 sm:text-sm"
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+};
+
 const HeroIllustration = () => {
   const reduce = useReducedMotion();
+  const firstName = portfolioData.name.split(' ')[0];
 
   return (
     <motion.div
@@ -73,6 +90,10 @@ const HeroIllustration = () => {
           <filter id="hero-glow" x="-20%" y="-200%" width="140%" height="500%">
             <feGaussianBlur stdDeviation="4" />
           </filter>
+          <linearGradient id="hero-bar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#a78bfa" />
+            <stop offset="100%" stopColor="#6366f1" />
+          </linearGradient>
           <linearGradient id="hero-screen" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#11131d" />
             <stop offset="100%" stopColor="#0a0b12" />
@@ -82,56 +103,85 @@ const HeroIllustration = () => {
         {/* floor shadow */}
         <ellipse cx="300" cy="530" rx="270" ry="8" className="fill-fg/[0.06]" />
 
-        {/* ---------- wall: code poster ---------- */}
+        {/* ---------- wall: framed Java certificate (sits clear of the monitor) ---------- */}
         <g>
-          <rect x="36" y="32" width="150" height="116" rx="14" className="fill-surface stroke-line" strokeWidth="2" />
-          <circle cx="54" cy="50" r="3.5" fill="#ff5f57" />
-          <circle cx="66" cy="50" r="3.5" fill="#febc2e" />
-          <circle cx="78" cy="50" r="3.5" fill="#28c840" />
-          <g fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="500">
-            <text x="54" y="78">
-              <tspan className="fill-accent">while</tspan>
-              <tspan className="fill-muted"> (</tspan>
-              <tspan className="fill-fg">true</tspan>
-              <tspan className="fill-muted">) {'{'}</tspan>
-            </text>
-            <text x="66" y="96" className="fill-fg">learn<tspan className="fill-muted">();</tspan></text>
-            <text x="66" y="113" className="fill-fg">build<tspan className="fill-muted">();</tspan></text>
-            <text x="66" y="130" className="fill-fg">ship<tspan className="fill-muted">();</tspan></text>
-            <text x="54" y="143" className="fill-muted" fontSize="10">{'}'}</text>
-          </g>
+          <rect x="22" y="22" width="122" height="98" rx="6" fill="#a87a52" />
+          <rect x="22" y="22" width="122" height="98" rx="6" fill="none" stroke="#000" strokeOpacity="0.15" strokeWidth="2" />
+          <rect x="29" y="29" width="108" height="84" rx="3" className="fill-surface" />
+          <rect
+            x="34"
+            y="34"
+            width="98"
+            height="74"
+            rx="2"
+            fill="none"
+            className="stroke-accent/40"
+            strokeWidth="1.1"
+            strokeDasharray="3 3"
+          />
+          <text
+            x="83"
+            y="51"
+            textAnchor="middle"
+            fontFamily="Sora, Inter, sans-serif"
+            fontSize="7"
+            fontWeight="700"
+            letterSpacing="2"
+            className="fill-accent"
+          >
+            CERTIFICATE
+          </text>
+          <text
+            x="83"
+            y="65"
+            textAnchor="middle"
+            fontFamily="Sora, Inter, sans-serif"
+            fontSize="9"
+            fontWeight="700"
+            className="fill-fg"
+          >
+            Java Development
+          </text>
+          <rect x="56" y="72" width="54" height="2.5" rx="1.25" className="fill-muted/40" />
+          <rect x="63" y="78" width="40" height="2.5" rx="1.25" className="fill-muted/30" />
+          <path d="M42 98 q5 -8 10 -1 t10 -3 t8 1" className="stroke-fg/50" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+          <rect x="40" y="102" width="36" height="1.2" className="fill-muted/40" />
+          {/* seal */}
+          <path d="M114 101 l-4 11 l5 -2.5 l2.5 4 z" fill="#ea580c" />
+          <path d="M122 101 l4 11 l-5 -2.5 l-2.5 4 z" fill="#f97316" />
+          <circle cx="118" cy="96" r="9.5" fill="#f59e0b" />
+          <circle cx="118" cy="96" r="6.5" fill="none" stroke="#fff" strokeOpacity="0.75" strokeDasharray="2 2" />
         </g>
 
-        {/* ---------- wall: shelf with books ---------- */}
+        {/* ---------- wall: clock ---------- */}
         <g>
-          {BOOKS.map((b) => (
-            <g key={b.label}>
-              <rect x={b.x} y={88 - b.h} width={b.w} height={b.h} rx="3" fill={b.fill} />
-              <rect x={b.x} y={88 - b.h + 8} width={b.w} height="2" fill="#000" opacity="0.18" />
-              <text
-                x={b.x + b.w / 2}
-                y={88 - b.h / 2}
-                transform={`rotate(-90 ${b.x + b.w / 2} ${88 - b.h / 2})`}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontFamily="JetBrains Mono, monospace"
-                fontSize="8"
-                fontWeight="700"
-                letterSpacing="1"
-                fill="#fff"
-                opacity="0.92"
-              >
-                {b.label}
-              </text>
-            </g>
+          <circle cx="500" cy="72" r="40" className="fill-surface stroke-line" strokeWidth="4" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <rect
+              key={i}
+              x="499"
+              y="38"
+              width="2"
+              height={i % 3 === 0 ? 8 : 4}
+              rx="1"
+              className={i % 3 === 0 ? 'fill-fg/70' : 'fill-muted/50'}
+              transform={`rotate(${i * 30} 500 72)`}
+            />
           ))}
-          <rect x="519" y="30" width="18" height="60" rx="3" fill="#00758F" transform="rotate(16 528 88)" />
-          {/* tiny shelf plant */}
-          <path d="M552 88 L572 88 L569 72 L555 72 Z" className="fill-accent/70" />
-          <ellipse cx="558" cy="62" rx="5" ry="11" fill="#22c55e" transform="rotate(-20 558 62)" />
-          <ellipse cx="566" cy="60" rx="5" ry="12" fill="#16a34a" transform="rotate(18 566 60)" />
-          <rect x="420" y="88" width="164" height="8" rx="3" className="fill-line" />
-          <path d="M440 96 L452 96 L440 108 Z M552 96 L564 96 L564 108 Z" className="fill-line" />
+          <rect x="498.5" y="54" width="3" height="20" rx="1.5" className="fill-fg" transform="rotate(-50 500 72)" />
+          <rect x="499" y="44" width="2" height="30" rx="1" className="fill-fg/80">
+            {!reduce && (
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="40 500 72"
+                to="400 500 72"
+                dur="40s"
+                repeatCount="indefinite"
+              />
+            )}
+          </rect>
+          <circle cx="500" cy="72" r="4" className="fill-accent" />
         </g>
 
         {/* ---------- wall: sticky notes ---------- */}
@@ -206,33 +256,27 @@ const HeroIllustration = () => {
           <rect x="34" y="414" width="532" height="2" rx="1" className="fill-accent" opacity="0.9" />
         </g>
 
-        {/* ---------- laptop with CI checklist ---------- */}
+        {/* ---------- laptop with a payroll chart ---------- */}
         <g>
           <rect x="40" y="304" width="130" height="88" rx="8" fill="#1b1e2b" />
           <rect x="45" y="309" width="120" height="78" rx="5" fill="#0c0e16" />
-          <g fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="500">
-            {['build', 'test', 'deploy'].map((step, i) => (
-              <motion.g
-                key={step}
-                initial={{ opacity: 0, x: -6 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.2 + i * 0.25, duration: 0.4 }}
-              >
-                <circle cx="62" cy={329 + i * 20} r="6" fill="#10b981" opacity="0.2" />
-                <path
-                  d={`M59 ${329 + i * 20} l2.2 2.2 l4 -4.4`}
-                  stroke="#34d399"
-                  strokeWidth="1.8"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <text x="74" y={333 + i * 20} fill="#d4d4d8">
-                  {step}
-                </text>
-              </motion.g>
-            ))}
-          </g>
+          <text x="55" y="324" fontFamily="Inter, sans-serif" fontSize="9" fontWeight="600" fill="#a1a1aa">
+            Payroll
+          </text>
+          <circle cx="152" cy="321" r="3" fill="#34d399" />
+          <rect x="55" y="378" width="100" height="1" fill="#ffffff" opacity="0.12" />
+          {LAPTOP_BARS.map((h, i) => (
+            <motion.rect
+              key={i}
+              x={57 + i * 16}
+              width="10"
+              rx="2"
+              fill="url(#hero-bar)"
+              initial={{ height: 0, y: 378 }}
+              animate={{ height: h, y: 378 - h }}
+              transition={{ delay: 1.1 + i * 0.1, duration: 0.6, ease: EASE }}
+            />
+          ))}
           <path d="M28 392 L182 392 L176 400 L34 400 Z" fill="#2b3044" />
         </g>
 
@@ -309,13 +353,9 @@ const HeroIllustration = () => {
       </svg>
 
       {/* Floating status chips */}
-      <Chip className="left-0 top-[30%] sm:-left-4" delay={0.9}>
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 motion-safe:animate-ping" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-        </span>
-        build passing
-      </Chip>
+      <SpeechBubble className="left-[2%] top-[39%] sm:left-[6%]" delay={0.9}>
+        Hi, I&apos;m {firstName}!
+      </SpeechBubble>
       <Chip className="right-0 top-[52%] hidden sm:block sm:-right-4" delay={1.1}>
         <FiCode className="text-accent" /> PayrollService.java
       </Chip>

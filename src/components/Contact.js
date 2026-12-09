@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { FiArrowUpRight, FiCheck, FiCopy, FiDownload, FiMail, FiPhone } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheck, FiCopy, FiDownload, FiMail, FiPhone, FiSend } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
 import Reveal from './ui/Reveal';
-import { Accent, SectionLabel } from './ui/SectionHeading';
+import { Eyebrow, Highlight } from './ui/SectionHeading';
 import { socials } from './ui/socials';
 
 const Contact = () => {
@@ -33,9 +33,9 @@ const Contact = () => {
             <div className="absolute -bottom-40 left-1/2 h-80 w-[44rem] max-w-[140%] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl" />
           </div>
 
-          <SectionLabel index="06" eyebrow="contact" className="justify-center" />
-          <h2 className="mx-auto mt-5 max-w-3xl text-balance font-display text-4xl font-bold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-            Let&apos;s work <Accent>together</Accent>
+          <Eyebrow icon={FiSend}>Contact</Eyebrow>
+          <h2 className="mx-auto mt-5 max-w-3xl text-balance font-display text-4xl font-bold tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+            Let&apos;s work <Highlight>together</Highlight>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
             I'm looking for a Java Developer role and can join immediately. Email is the quickest way to reach me.

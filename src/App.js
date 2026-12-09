@@ -10,7 +10,7 @@ import Skills from './components/Skills';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { BackToTop, ScrollProgress } from './components/ui/ScrollExtras';
+import { BackToTop } from './components/ui/ScrollExtras';
 
 function App() {
   return (
@@ -23,7 +23,6 @@ function App() {
         >
           Skip to content
         </a>
-        <ScrollProgress />
         <Navbar />
         <BackToTop />
         <main id="main">

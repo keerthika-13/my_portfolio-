@@ -106,7 +106,7 @@ const Navbar = () => {
           }`}
         >
           <a href="#home" className="group flex items-center gap-2.5 rounded-full pr-2" onClick={() => setOpen(false)}>
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 font-display text-[13px] font-bold tracking-tight text-white shadow-lg shadow-indigo-600/30 transition group-hover:scale-105">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 font-display text-[13px] font-bold tracking-tight text-white shadow-lg shadow-indigo-600/30 transition group-hover:scale-105">
               {portfolioData.initials}
             </span>
             <span className="hidden font-display text-sm font-semibold tracking-tight sm:inline">{portfolioData.name}</span>

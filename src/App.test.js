@@ -49,7 +49,6 @@ test('skills explorer switches category files', async () => {
 
   fireEvent.click(screen.getByRole('tab', { name: /backend\.java/i }));
   expect(screen.getByRole('tab', { name: /backend\.java/i })).toHaveAttribute('aria-selected', 'true');
-  // the panel swaps in after a short exit animation
-  expect(await screen.findByText('Spring Boot', { selector: 'span' })).toBeInTheDocument();
-  expect(screen.getByText('Payroll REST APIs')).toBeInTheDocument();
+  // the panel swaps in after a short exit animation; this note only exists in the Backend panel
+  expect(await screen.findByText('Payroll REST APIs')).toBeInTheDocument();
 });

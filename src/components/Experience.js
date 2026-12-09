@@ -1,17 +1,15 @@
 import React from 'react';
-import { FiCalendar, FiCheck, FiClock } from 'react-icons/fi';
+import { FiBriefcase, FiCalendar, FiCheck, FiClock } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
 import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
-
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 const Experience = () => (
   <section id="experience" className="section">
     <div className="container-x">
       <SectionHeading
-        index="02"
-        eyebrow="experience"
+        icon={FiBriefcase}
+        eyebrow="Experience"
         title="Where I've"
         accent="worked"
         description="Hands-on, full-time work on internal applications used in daily operations at a stock-broking firm."
@@ -21,17 +19,8 @@ const Experience = () => (
         {portfolioData.experience.map((job) => (
           <Reveal
             key={`${job.company}-${job.period}`}
-            className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/[0.04] dark:shadow-black/40"
+            className="overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl shadow-black/[0.04] dark:shadow-black/40"
           >
-            {/* window title bar */}
-            <div className="flex items-center gap-2 border-b border-line bg-surface-2/60 px-4 py-3">
-              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-              <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-              <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-              <span className="ml-3 truncate font-mono text-xs text-muted">~/experience/{slug(job.company)}</span>
-              <span className="ml-auto hidden font-mono text-[11px] text-muted sm:block">{job.period}</span>
-            </div>
-
             <div className="grid grid-cols-1 md:grid-cols-[17rem_1fr]">
               {/* company panel */}
               <div className="relative border-b border-line bg-surface-2/30 p-7 md:border-b-0 md:border-r sm:p-8">
@@ -45,21 +34,21 @@ const Experience = () => (
                   </div>
                 </div>
 
-                <dl className="mt-7 space-y-4 font-mono text-xs">
+                <dl className="mt-7 space-y-4 text-xs">
                   <div>
-                    <dt className="uppercase tracking-[0.18em] text-muted/70">period</dt>
+                    <dt className="font-semibold uppercase tracking-[0.16em] text-muted/80">period</dt>
                     <dd className="mt-1 flex items-center gap-2 text-sm text-fg/90">
                       <FiCalendar className="text-accent" /> {job.period}
                     </dd>
                   </div>
                   <div>
-                    <dt className="uppercase tracking-[0.18em] text-muted/70">duration</dt>
+                    <dt className="font-semibold uppercase tracking-[0.16em] text-muted/80">duration</dt>
                     <dd className="mt-1 flex items-center gap-2 text-sm text-fg/90">
                       <FiClock className="text-accent" /> {job.duration} · full-time
                     </dd>
                   </div>
                   <div>
-                    <dt className="uppercase tracking-[0.18em] text-muted/70">status</dt>
+                    <dt className="font-semibold uppercase tracking-[0.16em] text-muted/80">status</dt>
                     <dd className="mt-1 flex items-center gap-2 text-sm text-success">
                       <span className="h-1.5 w-1.5 rounded-full bg-success" /> completed
                     </dd>
@@ -86,12 +75,10 @@ const Experience = () => (
                 </ul>
 
                 <div className="mt-8 border-t border-dashed border-line pt-6">
-                  <p className="font-mono text-xs text-muted">
-                    <span className="text-accent">$</span> cat stack.txt
-                  </p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Tech used</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {job.stack.map((tech) => (
-                      <li key={tech} className="chip rounded-lg font-mono">
+                      <li key={tech} className="chip">
                         {tech}
                       </li>
                     ))}

@@ -14,6 +14,16 @@ export const portfolioData = {
   intro:
     'Software Engineer with a strong foundation in Core Java, Spring Boot, Hibernate (JPA) and SQL, and five months of full-time experience building database-driven applications at a stock-broking firm.',
 
+  // Phrases from the summary that get emphasised in the About section.
+  summaryHighlights: [
+    'Core Java, Spring Boot, Hibernate (JPA) and SQL',
+    'five months of full-time industry experience',
+    'REST APIs',
+    'bulk file uploads',
+    'PostgreSQL and MySQL',
+    'join immediately',
+  ],
+
   summary: [
     "I'm a Software Engineer with a strong foundation in Core Java, Spring Boot, Hibernate (JPA) and SQL, and five months of full-time industry experience building database-driven applications at a stock-broking firm.",
     "I'm experienced in designing and testing REST APIs, processing bulk file uploads with validation, and working with PostgreSQL and MySQL. I'm looking for a Java Developer role where I can build reliable, scalable backend services, and I can join immediately.",
@@ -30,22 +40,25 @@ export const portfolioData = {
     { value: '5', unit: 'months', label: 'Full-time industry experience' },
     { value: '3', unit: 'projects', label: 'Database-driven apps built' },
     { value: '8.3', unit: 'CGPA', label: 'B.E. Computer Science' },
-    { value: '3', unit: 'certs', label: 'HackerRank verified' },
+    { value: '3', unit: 'certificates', label: 'HackerRank verified' },
   ],
 
   focusAreas: [
     {
       key: 'api',
+      stage: 'Request',
       title: 'REST APIs',
       text: 'Designing, building and testing REST APIs with Spring Boot and Golang, verified end to end in Postman.',
     },
     {
       key: 'files',
+      stage: 'Process',
       title: 'Bulk file processing',
       text: 'Upload flows that validate, filter and store large daily data files so downstream systems stay accurate.',
     },
     {
       key: 'data',
+      stage: 'Persist',
       title: 'Database-driven features',
       text: 'Modelling data and building features on PostgreSQL and MySQL using Hibernate (JPA) and JDBC.',
     },
@@ -209,14 +222,20 @@ export const portfolioData = {
     {
       title: 'Java Development',
       meta: '3-month course',
+      duration: '3 months',
       issuer: 'Besant Technologies',
       description:
         'Covered Java programming, OOP, SQL, file handling, exception handling and backend development fundamentals.',
+      topics: ['Java', 'OOP', 'SQL', 'File handling', 'Exception handling', 'Backend fundamentals'],
     },
     {
       title: 'HackerRank Verified Certificates',
       issuer: 'HackerRank',
-      badges: ['Java (Basic)', 'SQL (Basic)', 'Python (Basic)'],
+      badges: [
+        { name: 'Java', level: 'Basic' },
+        { name: 'SQL', level: 'Basic' },
+        { name: 'Python', level: 'Basic' },
+      ],
       link: 'https://www.hackerrank.com/profile/keerthikaananth1',
       linkLabel: 'View profile',
     },

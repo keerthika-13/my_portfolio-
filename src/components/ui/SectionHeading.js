@@ -1,31 +1,45 @@
 import React from 'react';
-import Reveal from './Reveal';
+import { motion } from 'framer-motion';
+import Reveal, { EASE } from './Reveal';
 
-// "01 / about ———" label + bold display heading with a gradient accent word.
-export const SectionLabel = ({ index, eyebrow, className = '' }) => (
-  <p className={`flex items-center gap-3 font-mono text-xs font-medium lowercase tracking-[0.16em] ${className}`}>
-    <span className="text-accent">{index}</span>
-    <span className="text-muted/50">/</span>
-    <span className="text-muted">{eyebrow}</span>
-    <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-accent/60 to-transparent" />
-  </p>
-);
-
-export const Accent = ({ children }) => (
-  <span className="text-gradient">
+// Small pill above each section title: icon + label.
+export const Eyebrow = ({ icon: Icon, children, className = '' }) => (
+  <span
+    className={`inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.08] py-1 pl-1 pr-3.5 text-xs font-semibold text-accent ${className}`}
+  >
+    {Icon && (
+      <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/15">
+        <Icon size={12} />
+      </span>
+    )}
     {children}
-    <span className="text-accent">.</span>
   </span>
 );
 
-const SectionHeading = ({ index, eyebrow, title, accent, description }) => (
-  <Reveal className="mb-12 max-w-3xl sm:mb-16">
-    <SectionLabel index={index} eyebrow={eyebrow} />
-    <h2 className="mt-5 text-balance font-display text-4xl font-bold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-      {title} <Accent>{accent}</Accent>
+// Marker-style highlight that draws in under the words when scrolled into view.
+export const Highlight = ({ children }) => (
+  <motion.span
+    className="highlight"
+    initial={{ backgroundSize: '0% 0.36em' }}
+    whileInView={{ backgroundSize: '100% 0.36em' }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
+  >
+    {children}
+  </motion.span>
+);
+
+const SectionHeading = ({ icon, eyebrow, title, accent, after = '', description, center = false }) => (
+  <Reveal className={`mb-12 max-w-3xl sm:mb-14 ${center ? 'mx-auto text-center' : ''}`}>
+    <Eyebrow icon={icon}>{eyebrow}</Eyebrow>
+    <h2 className="mt-5 text-balance font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl">
+      {title} <Highlight>{accent}</Highlight>
+      {after}
     </h2>
     {description && (
-      <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">{description}</p>
+      <p className={`mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg ${center ? 'mx-auto' : ''}`}>
+        {description}
+      </p>
     )}
   </Reveal>
 );
