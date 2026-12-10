@@ -52,18 +52,14 @@ test('theme toggle switches to light and remembers it', () => {
   expect(window.localStorage.getItem('theme')).toBe('light');
 });
 
-test('contact form builds a prefilled email', () => {
+test('contact section shows direct contact channels', () => {
   render(<App />);
-  const original = window.location;
-  delete window.location;
-  window.location = { href: '' };
+  const contact = document.getElementById('contact');
 
-  fireEvent.change(screen.getByLabelText('"name"'), { target: { value: 'Asha' } });
-  fireEvent.change(screen.getByLabelText('"company"'), { target: { value: 'Acme' } });
-  fireEvent.change(screen.getByLabelText('"message"'), { target: { value: 'We have a Java opening.' } });
-  fireEvent.click(screen.getByRole('button', { name: /send request/i }));
-
-  expect(window.location.href).toMatch(/^mailto:keerthikaananthan1@gmail\.com\?subject=/);
-  expect(decodeURIComponent(window.location.href)).toContain('Asha, Acme');
-  window.location = original;
+  expect(within(contact).getByRole('link', { name: /keerthikaananthan1@gmail\.com/i })).toHaveAttribute(
+    'href',
+    'mailto:keerthikaananthan1@gmail.com',
+  );
+  expect(within(contact).getByRole('button', { name: /copy email address/i })).toBeInTheDocument();
+  expect(within(contact).getByRole('link', { name: /download pdf/i })).toBeInTheDocument();
 });

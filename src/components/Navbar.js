@@ -66,11 +66,24 @@ const Navbar = ({ theme, onToggleTheme }) => {
           }`}
         >
           <div className="flex h-14 items-center justify-between px-3">
-            <a href="#home" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-[rgb(var(--on-accent))]">
-                {portfolioData.name.charAt(0)}
+            <a href="#home" onClick={() => setOpen(false)} className="group flex items-center gap-2.5">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-[rgb(var(--on-accent))] shadow-sm shadow-accent/20 transition-transform duration-200 group-hover:scale-105">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="8 7 3 12 8 17" />
+                  <polyline points="16 7 21 12 16 17" />
+                  <line x1="13.5" y1="5" x2="10.5" y2="19" />
+                </svg>
               </span>
-              <span className="font-mono text-sm font-semibold">
+              <span className="font-mono text-sm font-semibold tracking-tight">
                 {first}
                 <span className="text-accent">.java</span>
               </span>
